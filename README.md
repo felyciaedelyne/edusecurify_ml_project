@@ -63,4 +63,4 @@ PythonAnywhere gratis: 100 detik CPU/hari, 1 web app, perlu perpanjang tiap bula
 - Jovan William
 - Felicia Gracia Aliwinoto
 - Rosselle Amelia Christy
-- Valesca Syakilla Tuhumury
+- [@ValescaSyakilla] Valesca Syakilla Tuhumury
