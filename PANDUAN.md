@@ -19,25 +19,7 @@ python latih_hibrida.py     # latih & evaluasi 3 model, simpan model_medsos.jobl
 - `ambil_data.py` hanya memakai label PHISHING dari Nazario, Nigerian_Fraud, Phishing_Email. File spam biasa (CEAS, Enron, Ling, SpamAssassin, SMS Spam Collection) hanya diambil pesan normalnya.
 - Teks dipotong 1500 karakter dan tiap kelas dibatasi 3000 baris per sumber.
 - `data/game_items.csv` (36 pesan buatan sendiri) hanya untuk uji domain, TIDAK dipakai melatih.
-- Sumber `dataset_sms_spam_v1.csv` belum terverifikasi; cantumkan sumber aslinya di laporan setelah ketemu.
-
-### Opsi `eda_data.py`
-| Opsi | Fungsi |
-|---|---|
-| (tanpa opsi) | 5 grafik terpenting, ditampilkan di layar dan disimpan ke `laporan/` |
-| `--semua` | semua 17 grafik |
-| `--tanpa-tampil` | hanya simpan PNG, tidak membuka jendela |
-
-Keluaran: `laporan/eda_laporan.txt`, `eda_hasil.json`, `eda_statistik.csv`, dan PNG.
-
-### Opsi `latih_hibrida.py`
-| Opsi | Fungsi |
-|---|---|
-| (tanpa opsi) | alur lengkap: pilih konfigurasi lewat validasi, buka test sekali, latih ulang di semua data |
-| `--tanpa-tampil` | tidak membuka jendela grafik (cocok di server/CI) |
-| `--tanpa-grafik` | lewati pembuatan grafik |
-| `--lintas` | uji lintas sumber |
-| `--indonesia-saja` | latih hanya dengan SMS Indonesia |
+- Sumber `dataset_sms_spam_v1.csv`
 
 ### Pembagian data (train / validation / test)
 - SMS Indonesia: 60% latih / 20% validasi / 20% uji (stratified, `random_state=42`).
@@ -52,7 +34,7 @@ Keluaran: `laporan/eda_laporan.txt`, `eda_hasil.json`, `eda_statistik.csv`, dan 
 - Terminal juga mencetak "ringkasan TRAIN vs VAL vs TEST" (untuk melihat overfitting) dan "pesan yang salah ditebak" dengan tanda `[A]`/`[B]`/`[C]` = model yang salah. Jika matriks A/B/C sama persis, lihat daftar ini: sering kali pesan yang salah memang sama (sulit/ambigu atau label dataset meragukan).
 
 ### Membaca hasil dengan benar
-- Angka train yang sempurna (100%) bukan bukti bagus; lihat selisih train vs uji.
+- Angka train yang sempurna (100%) bukan bukti bagus; lihat selisih train vs test.
 - Akurasi tinggi pada SMS tidak otomatis berlaku untuk pesan media sosial. Cek recall pada `game_items.csv`.
 - Dataset punya bias: pesan phishing lebih sering memuat tautan. Model bisa belajar "ada tautan = phishing".
 
@@ -62,7 +44,6 @@ python uji_pesan.py                         # 4 contoh bawaan
 python uji_pesan.py "teks pesan kamu"       # pesan sendiri
 python server.py                            # server lokal, buka http://127.0.0.1:5000
 ```
-Cek `http://127.0.0.1:5000/health`: harus ada `guard_pendek` dan `file_penjelas`. Jika "halo" masih tinggi, server belum direstart atau `penjelas.py` lama masih terpakai (harus satu folder dengan `server.py`).
 
 ## 3. Deploy PythonAnywhere (gratis: 100 detik CPU/hari, 512 MB, 1 web app, 1 worker, kedaluwarsa 1 bulan)
 1. Upload folder ini ke `/home/USERNAME/edusecurify/` (tab Files, atau `git clone`). Pastikan `model_medsos.joblib` ikut terunggah.
