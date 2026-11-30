@@ -3,7 +3,7 @@
 Game edukasi deteksi phishing untuk siswa (PkM), dengan model machine learning yang menilai pesan secara langsung dan menjelaskan alasannya. Proyek UAS Keamanan Data (DSF01).
 
 ## Fitur
-- Game di browser HP (tanpa instal): misi, skor, koin, toko item, dan misi **"Lebih Jeli dari AI"** (anak menebak lebih dulu, lalu dibandingkan dengan model).
+- Game di browser HP (tanpa instal): misi, skor, koin, toko item, dan misi **"Lebih Jeli dari AI"** (menebak lebih dulu, lalu dibandingkan dengan model).
 - Model **hibrida**: TF-IDF + Logistic Regression (teks) digabung 26 fitur struktural, lalu HistGradientBoosting.
 - Penjelasan sinyal bahaya dan penjaga pesan pendek (mis. "halo" tidak dianggap phishing).
 - Hasil tiap pemain disimpan sebagai JSON dan dapat diekspor.
@@ -43,7 +43,7 @@ Langkah lengkap, opsi, deploy ke PythonAnywhere, dan pemecahan masalah ada di [P
 
 ## Data
 - Data phishing hanya dari dataset Kaggle (Nazario, Nigerian_Fraud, Phishing_Email); file spam biasa hanya diambil pesan normalnya.
-- SMS berbahasa Indonesia: `dataset_sms_spam_v1.csv` (sumber asli belum terverifikasi).
+- SMS berbahasa Indonesia: `dataset_sms_spam_v1.csv`.
 - `game_items.csv` dibuat sendiri, hanya untuk uji domain, tidak dipakai melatih.
 
 ## Evaluasi (ringkas)
@@ -53,7 +53,14 @@ Split SMS Indonesia 60/20/20 (train/validasi/uji, stratified). Validasi memilih 
 - Dataset bias: tautan sangat berkorelasi dengan label phishing, sehingga model bisa belajar "ada tautan = phishing".
 - Sumber data timpang (sebagian hanya phishing, sebagian hanya normal), jadi model bisa meniru gaya sumber.
 - Model dilatih pada SMS/email, bukan pesan media sosial; recall pada item game masih terbatas.
-- Alat bantu belajar, bukan pengganti kewaspadaan.
 
 ## Catatan server gratis
 PythonAnywhere gratis: 100 detik CPU/hari, 1 web app, perlu perpanjang tiap bulan. Pakai `scikit-learn` dengan versi yang sama seperti saat melatih.
+
+---
+## Authors
+- Felycia Edelyne Irwan
+- Jovan William
+- Felicia Gracia Aliwinoto
+- Rosselle Amelia Christy
+- Valesca Syakilla Tuhumury
