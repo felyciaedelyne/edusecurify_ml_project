@@ -1,0 +1,835 @@
+{
+ "mentah": {
+  "CEAS_08.csv": {
+   "baris": 39154,
+   "kolom": [
+    "sender",
+    "receiver",
+    "date",
+    "subject",
+    "body",
+    "label",
+    "urls"
+   ],
+   "tipe": {
+    "sender": "object",
+    "receiver": "object",
+    "date": "object",
+    "subject": "object",
+    "body": "object",
+    "label": "int64",
+    "urls": "int64"
+   },
+   "missing": {
+    "sender": 0,
+    "receiver": 462,
+    "date": 0,
+    "subject": 28,
+    "body": 0,
+    "label": 0,
+    "urls": 0
+   },
+   "unik": {
+    "sender": 24578,
+    "receiver": 3693,
+    "date": 38658,
+    "subject": 15436,
+    "body": 39154,
+    "label": 2,
+    "urls": 2
+   }
+  },
+  "Enron.csv": {
+   "baris": 29767,
+   "kolom": [
+    "subject",
+    "body",
+    "label"
+   ],
+   "tipe": {
+    "subject": "object",
+    "body": "object",
+    "label": "int64"
+   },
+   "missing": {
+    "subject": 198,
+    "body": 0,
+    "label": 0
+   },
+   "unik": {
+    "subject": 23570,
+    "body": 29767,
+    "label": 2
+   }
+  },
+  "Ling.csv": {
+   "baris": 2859,
+   "kolom": [
+    "subject",
+    "body",
+    "label"
+   ],
+   "tipe": {
+    "subject": "object",
+    "body": "object",
+    "label": "int64"
+   },
+   "missing": {
+    "subject": 62,
+    "body": 0,
+    "label": 0
+   },
+   "unik": {
+    "subject": 2597,
+    "body": 2859,
+    "label": 2
+   }
+  },
+  "Nazario.csv": {
+   "baris": 1565,
+   "kolom": [
+    "sender",
+    "receiver",
+    "date",
+    "subject",
+    "body",
+    "urls",
+    "label"
+   ],
+   "tipe": {
+    "sender": "object",
+    "receiver": "object",
+    "date": "object",
+    "subject": "object",
+    "body": "object",
+    "urls": "int64",
+    "label": "int64"
+   },
+   "missing": {
+    "sender": 0,
+    "receiver": 96,
+    "date": 1,
+    "subject": 4,
+    "body": 0,
+    "urls": 0,
+    "label": 0
+   },
+   "unik": {
+    "sender": 1438,
+    "receiver": 356,
+    "date": 1564,
+    "subject": 1419,
+    "body": 1565,
+    "urls": 2,
+    "label": 1
+   }
+  },
+  "Nigerian_Fraud.csv": {
+   "baris": 3332,
+   "kolom": [
+    "sender",
+    "receiver",
+    "date",
+    "subject",
+    "body",
+    "urls",
+    "label"
+   ],
+   "tipe": {
+    "sender": "object",
+    "receiver": "object",
+    "date": "object",
+    "subject": "object",
+    "body": "object",
+    "urls": "int64",
+    "label": "int64"
+   },
+   "missing": {
+    "sender": 331,
+    "receiver": 1324,
+    "date": 482,
+    "subject": 39,
+    "body": 0,
+    "urls": 0,
+    "label": 0
+   },
+   "unik": {
+    "sender": 2876,
+    "receiver": 865,
+    "date": 2843,
+    "subject": 2551,
+    "body": 3332,
+    "urls": 2,
+    "label": 1
+   }
+  },
+  "Phishing_Email.csv": {
+   "baris": 18650,
+   "kolom": [
+    "Unnamed: 0",
+    "Email Text",
+    "Email Type"
+   ],
+   "tipe": {
+    "Unnamed: 0": "int64",
+    "Email Text": "object",
+    "Email Type": "object"
+   },
+   "missing": {
+    "Unnamed: 0": 0,
+    "Email Text": 16,
+    "Email Type": 0
+   },
+   "unik": {
+    "Unnamed: 0": 18650,
+    "Email Text": 17537,
+    "Email Type": 2
+   }
+  },
+  "SpamAssasin.csv": {
+   "baris": 5809,
+   "kolom": [
+    "sender",
+    "receiver",
+    "date",
+    "subject",
+    "body",
+    "label",
+    "urls"
+   ],
+   "tipe": {
+    "sender": "object",
+    "receiver": "object",
+    "date": "object",
+    "subject": "object",
+    "body": "object",
+    "label": "int64",
+    "urls": "int64"
+   },
+   "missing": {
+    "sender": 0,
+    "receiver": 210,
+    "date": 0,
+    "subject": 16,
+    "body": 1,
+    "label": 0,
+    "urls": 0
+   },
+   "unik": {
+    "sender": 2523,
+    "receiver": 1598,
+    "date": 5557,
+    "subject": 4187,
+    "body": 5808,
+    "label": 2,
+    "urls": 2
+   }
+  },
+  "dataset_sms_spam_v1.csv": {
+   "baris": 1143,
+   "kolom": [
+    "Teks",
+    "label"
+   ],
+   "tipe": {
+    "Teks": "object",
+    "label": "int64"
+   },
+   "missing": {
+    "Teks": 0,
+    "label": 0
+   },
+   "unik": {
+    "Teks": 1142,
+    "label": 3
+   }
+  }
+ },
+ "gabungan_struktur": {
+  "baris": 15112,
+  "kolom": 3,
+  "tipe": {
+   "teks": "object",
+   "label": "int64",
+   "sumber": "object"
+  },
+  "kosong": {
+   "teks": 1,
+   "label": 0,
+   "sumber": 0
+  },
+  "unik": {
+   "teks": 15111,
+   "label": 2,
+   "sumber": 9
+  }
+ },
+ "cleaning": {
+  "baris_awal": 15112,
+  "kosong": 1,
+  "duplikat": 0,
+  "kontradiksi": 0,
+  "spasi_ujung": 950,
+  "spasi_ganda": 0,
+  "non_ascii": 1454,
+  "huruf_besar_semua": 145,
+  "terlalu_pendek": 0,
+  "baris_akhir": 15111
+ },
+ "outlier": {
+  "n_char|normal": {
+   "batas_bawah": -1863.1,
+   "batas_atas": 3517.9,
+   "n_outlier": 0,
+   "persen": 0.0,
+   "maks": 1500.0
+  },
+  "n_char|phishing": {
+   "batas_bawah": -987.5,
+   "batas_atas": 2992.5,
+   "n_outlier": 0,
+   "persen": 0.0,
+   "maks": 1500.0
+  },
+  "n_kata_teks|normal": {
+   "batas_bawah": -297.5,
+   "batas_atas": 570.5,
+   "n_outlier": 0,
+   "persen": 0.0,
+   "maks": 563.0
+  },
+  "n_kata_teks|phishing": {
+   "batas_bawah": -162.2,
+   "batas_atas": 507.8,
+   "n_outlier": 5,
+   "persen": 0.1,
+   "maks": 749.0
+  },
+  "maks_panjang_angka|normal": {
+   "batas_bawah": -9.0,
+   "batas_atas": 15.0,
+   "n_outlier": 70,
+   "persen": 0.9,
+   "maks": 467.0
+  },
+  "maks_panjang_angka|phishing": {
+   "batas_bawah": -10.5,
+   "batas_atas": 17.5,
+   "n_outlier": 38,
+   "persen": 0.5,
+   "maks": 94.0
+  }
+ },
+ "statistik_miring": [
+  "n_tanya",
+  "url_pendek",
+  "maks_panjang_angka",
+  "url_ip",
+  "url_ada_at",
+  "url_panjang_maks",
+  "n_angka_panjang",
+  "url_n_digit_host",
+  "url_tld_risiko",
+  "url_n_subdomain",
+  "url_n_hubung",
+  "n_seru",
+  "n_digit",
+  "url_kata_curiga",
+  "n_url",
+  "kata_uang",
+  "rasio_digit",
+  "rasio_kapital",
+  "n_simbol",
+  "kode_dan_angka",
+  "kata_urgen",
+  "ada_telp_like"
+ ],
+ "statistik_per_kelas": {
+  "0": {
+   "n_char_mean": 795.7,
+   "n_char_median": 773.5,
+   "n_kata_teks_mean": 143.13,
+   "n_kata_teks_median": 130.0,
+   "n_digit_mean": 21.08,
+   "n_digit_median": 12.0,
+   "maks_panjang_angka_mean": 3.45,
+   "maks_panjang_angka_median": 0.0,
+   "n_url_mean": 0.88,
+   "n_url_median": 0.0
+  },
+  "1": {
+   "n_char_mean": 1021.22,
+   "n_char_median": 1240.0,
+   "n_kata_teks_mean": 177.63,
+   "n_kata_teks_median": 206.0,
+   "n_digit_mean": 18.46,
+   "n_digit_median": 12.0,
+   "maks_panjang_angka_mean": 3.68,
+   "maks_panjang_angka_median": 0.0,
+   "n_url_mean": 0.69,
+   "n_url_median": 0.0
+  }
+ },
+ "kelas": {
+  "Normal": 7556,
+  "Phishing": 7555
+ },
+ "tabel_sumber": {
+  "CEAS_08": {
+   "normal": 1241,
+   "phishing": 0
+  },
+  "Enron": {
+   "normal": 1253,
+   "phishing": 0
+  },
+  "Ling": {
+   "normal": 1063,
+   "phishing": 0
+  },
+  "Nazario": {
+   "normal": 0,
+   "phishing": 1551
+  },
+  "Nigerian_Fraud": {
+   "normal": 0,
+   "phishing": 2898
+  },
+  "Phishing_Email": {
+   "normal": 899,
+   "phishing": 2771
+  },
+  "SpamAssasin": {
+   "normal": 1296,
+   "phishing": 0
+  },
+  "dataset_sms_spam_v1": {
+   "normal": 568,
+   "phishing": 335
+  },
+  "sms_spam_collection": {
+   "normal": 1236,
+   "phishing": 0
+  }
+ },
+ "n_total": 15111,
+ "n_phishing": 7555,
+ "n_normal": 7556,
+ "ciri_persen": {
+  "Ada tautan": {
+   "normal": 26.6,
+   "phishing": 15.6
+  },
+  "Ada deret angka >= 6 digit": {
+   "normal": 33.6,
+   "phishing": 30.7
+  },
+  "Ada nominal uang (Rp)": {
+   "normal": 27.3,
+   "phishing": 59.3
+  },
+  "Ada kata mendesak": {
+   "normal": 28.6,
+   "phishing": 52.2
+  },
+  "Ada tanda seru": {
+   "normal": 16.7,
+   "phishing": 30.7
+  }
+ },
+ "fitur_konstan": [],
+ "korelasi_label": {
+  "kata_uang": {
+   "spearman": 0.348,
+   "pearson": 0.261
+  },
+  "ada_rupiah_uang": {
+   "spearman": 0.322,
+   "pearson": 0.322
+  },
+  "kata_urgen": {
+   "spearman": 0.267,
+   "pearson": 0.247
+  },
+  "rasio_kapital": {
+   "spearman": 0.266,
+   "pearson": 0.23
+  },
+  "n_char": {
+   "spearman": 0.215,
+   "pearson": 0.199
+  },
+  "n_seru": {
+   "spearman": 0.18,
+   "pearson": 0.118
+  },
+  "n_kata": {
+   "spearman": 0.177,
+   "pearson": 0.163
+  },
+  "n_tanya": {
+   "spearman": -0.167,
+   "pearson": 0.003
+  },
+  "url_n_subdomain": {
+   "spearman": -0.119,
+   "pearson": -0.081
+  },
+  "n_simbol": {
+   "spearman": -0.089,
+   "pearson": -0.178
+  },
+  "ada_telp_like": {
+   "spearman": 0.086,
+   "pearson": 0.086
+  },
+  "url_n_digit_host": {
+   "spearman": 0.078,
+   "pearson": 0.079
+  },
+  "url_ip": {
+   "spearman": 0.046,
+   "pearson": 0.046
+  },
+  "url_ada_at": {
+   "spearman": 0.046,
+   "pearson": 0.046
+  },
+  "n_digit": {
+   "spearman": 0.035,
+   "pearson": -0.041
+  },
+  "kode_dan_angka": {
+   "spearman": 0.032,
+   "pearson": 0.032
+  },
+  "url_tanpa_https": {
+   "spearman": 0.031,
+   "pearson": 0.031
+  },
+  "maks_panjang_angka": {
+   "spearman": 0.028,
+   "pearson": 0.018
+  },
+  "url_tld_risiko": {
+   "spearman": 0.026,
+   "pearson": 0.026
+  },
+  "n_angka_panjang": {
+   "spearman": 0.024,
+   "pearson": -0.017
+  },
+  "url_panjang_maks": {
+   "spearman": -0.024,
+   "pearson": -0.079
+  },
+  "url_kata_curiga": {
+   "spearman": -0.021,
+   "pearson": -0.021
+  },
+  "url_pendek": {
+   "spearman": 0.021,
+   "pearson": 0.021
+  },
+  "url_n_hubung": {
+   "spearman": 0.018,
+   "pearson": 0.021
+  },
+  "n_url": {
+   "spearman": 0.009,
+   "pearson": -0.052
+  },
+  "rasio_digit": {
+   "spearman": 0.002,
+   "pearson": -0.024
+  }
+ },
+ "fitur_berkorelasi_tinggi": [
+  [
+   "kata_uang",
+   "ada_rupiah_uang",
+   0.95
+  ],
+  [
+   "n_char",
+   "n_kata",
+   0.93
+  ]
+ ],
+ "kata_teratas": {
+  "Normal": [
+   [
+    "that",
+    8072
+   ],
+   [
+    "this",
+    6331
+   ],
+   [
+    "with",
+    5144
+   ],
+   [
+    "from",
+    4468
+   ],
+   [
+    "have",
+    4346
+   ],
+   [
+    "http",
+    4341
+   ],
+   [
+    "are",
+    4219
+   ],
+   [
+    "com",
+    4135
+   ],
+   [
+    "not",
+    3818
+   ],
+   [
+    "will",
+    3469
+   ],
+   [
+    "but",
+    2944
+   ],
+   [
+    "can",
+    2919
+   ]
+  ],
+  "Phishing": [
+   [
+    "your",
+    19359
+   ],
+   [
+    "this",
+    15990
+   ],
+   [
+    "that",
+    9495
+   ],
+   [
+    "with",
+    8643
+   ],
+   [
+    "from",
+    7632
+   ],
+   [
+    "will",
+    7517
+   ],
+   [
+    "account",
+    7393
+   ],
+   [
+    "have",
+    7345
+   ],
+   [
+    "our",
+    6051
+   ],
+   [
+    "was",
+    5181
+   ],
+   [
+    "his",
+    5003
+   ],
+   [
+    "not",
+    4932
+   ]
+  ]
+ },
+ "token_ciri": [
+  [
+   "zrisiko0",
+   94.2,
+   68.1
+  ],
+  [
+   "zrisiko1",
+   5.4,
+   26.3
+  ],
+  [
+   "zc_bayardulu",
+   1.1,
+   20.9
+  ],
+  [
+   "zhttp",
+   24.5,
+   9.9
+  ],
+  [
+   "ztldbiasa",
+   26.0,
+   14.8
+  ],
+  [
+   "zurl",
+   26.6,
+   15.6
+  ],
+  [
+   "ztanpalink",
+   73.4,
+   84.4
+  ],
+  [
+   "zbanyaklink",
+   14.4,
+   5.0
+  ],
+  [
+   "zrisiko2",
+   0.2,
+   5.1
+  ],
+  [
+   "zc_otoritas",
+   2.6,
+   6.9
+  ]
+ ],
+ "bigram_teratas": {
+  "Normal": [
+   [
+    "http www",
+    1955
+   ],
+   [
+    "hou ect",
+    1239
+   ],
+   [
+    "ect ect",
+    1236
+   ],
+   [
+    "with the",
+    828
+   ],
+   [
+    "mailman listinfo",
+    782
+   ],
+   [
+    "that the",
+    777
+   ],
+   [
+    "from the",
+    744
+   ],
+   [
+    "mailing list",
+    711
+   ],
+   [
+    "python org",
+    672
+   ],
+   [
+    "you can",
+    599
+   ]
+  ],
+  "Phishing": [
+   [
+    "your account",
+    2425
+   ],
+   [
+    "monkey org",
+    1773
+   ],
+   [
+    "with the",
+    1641
+   ],
+   [
+    "next kin",
+    1635
+   ],
+   [
+    "this money",
+    1500
+   ],
+   [
+    "jose monkey",
+    1397
+   ],
+   [
+    "for your",
+    1385
+   ],
+   [
+    "you are",
+    1356
+   ],
+   [
+    "the money",
+    1348
+   ],
+   [
+    "from the",
+    1320
+   ]
+  ]
+ },
+ "tingkat_risiko": {
+  "0": {
+   "Normal": 7133,
+   "Phishing": 5163
+  },
+  "1": {
+   "Normal": 407,
+   "Phishing": 1985
+  },
+  "2": {
+   "Normal": 16,
+   "Phishing": 386
+  },
+  "3": {
+   "Normal": 0,
+   "Phishing": 20
+  },
+  "4": {
+   "Normal": 0,
+   "Phishing": 1
+  }
+ },
+ "insight": [
+  "Kelas seimbang (normal:phishing = 1.00:1). Akurasi dan F1 sama-sama layak dilaporkan.",
+  "Panjang pesan berbeda (median phishing 1240 vs normal 774 karakter). Panjang termasuk fitur, tetapi berpotensi jadi 'jalan pintas' bila data normal dan phishing berasal dari gaya/sumber berbeda.",
+  "Nominal uang, deret angka panjang, dan tautan pendek adalah pembeda terkuat (lihat korelasi); ini mendukung keputusan menambah fitur struktur karena TF-IDF tidak memahami angka dan bentuk tautan.",
+  "22 dari 27 variabel miring kanan (banyak nilai 0, sedikit nilai sangat besar). Model berbasis pohon tidak terpengaruh oleh skala/miring, sehingga transformasi log tidak wajib; TF-IDF sudah memakai sublinear tf.",
+  "Ada fitur yang sangat berkorelasi (kata_uang~ada_rupiah_uang, n_char~n_kata): redundan tetapi tidak merusak model pohon/regularisasi LR."
+ ],
+ "langkah_lanjut": [
+  "Feature engineering: pertahankan 26 fitur struktur + token ciri tautan/isi (sudah ada di fitur.py dan fitur_struktur.py).",
+  "Transformasi teks: normalisasi (huruf kecil, URL -> zurl, nomor -> znomor, nominal -> zrupiah) lalu TF-IDF 1-2 gram, sublinear tf, L2.",
+  "Pemilihan algoritma: Logistic Regression (basis kata, mudah dijelaskan) + Histogram Gradient Boosting (angka, tautan, interaksi) lewat stacking.",
+  "Penanganan data: class_weight=balanced; pembagian stratified 60/20/20 (Indonesia) agar proporsi kelas terjaga; tidak ada kebocoran (TF-IDF dilatih hanya pada data latih).",
+  "Evaluasi: laporkan presisi, recall, F1, AUC, dan confusion matrix; cek domain pada soal game; waspadai jalan pintas tautan dan tambah data bergaya media sosial."
+ ]
+}

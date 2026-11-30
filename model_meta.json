@@ -1,0 +1,378 @@
+{
+ "sklearn": "1.7.2",
+ "jenis": "hibrida: TF-IDF+LR (kata) + fitur struktur + HistGradientBoosting",
+ "konfigurasi": "semua_data_bobot_id",
+ "n_latih": 15111,
+ "sumber": {
+  "Phishing_Email": 3670,
+  "Nigerian_Fraud": 2898,
+  "Nazario": 1551,
+  "SpamAssasin": 1296,
+  "Enron": 1253,
+  "CEAS_08": 1241,
+  "sms_spam_collection": 1236,
+  "Ling": 1063,
+  "dataset_sms_spam_v1": 903
+ },
+ "evaluasi": {
+  "konfigurasi_dipilih": "semua_data_bobot_id",
+  "pemilihan_validasi_indonesia": {
+   "semua_data": {
+    "n": 181,
+    "akurasi": 0.9669,
+    "presisi": 0.942,
+    "recall": 0.9701,
+    "spesifisitas": 0.9649,
+    "f1": 0.9559,
+    "auc": 0.9982,
+    "TN": 110,
+    "FP": 4,
+    "FN": 2,
+    "TP": 65
+   },
+   "semua_data_bobot_id": {
+    "n": 181,
+    "akurasi": 0.9779,
+    "presisi": 0.9565,
+    "recall": 0.9851,
+    "spesifisitas": 0.9737,
+    "f1": 0.9706,
+    "auc": 0.9893,
+    "TN": 111,
+    "FP": 3,
+    "FN": 1,
+    "TP": 66
+   },
+   "campuran_bobot_id": {
+    "n": 181,
+    "akurasi": 0.9669,
+    "presisi": 0.942,
+    "recall": 0.9701,
+    "spesifisitas": 0.9649,
+    "f1": 0.9559,
+    "auc": 0.9949,
+    "TN": 110,
+    "FP": 4,
+    "FN": 2,
+    "TP": 65
+   },
+   "indonesia_saja": {
+    "n": 181,
+    "akurasi": 0.9779,
+    "presisi": 0.9701,
+    "recall": 0.9701,
+    "spesifisitas": 0.9825,
+    "f1": 0.9701,
+    "auc": 0.9971,
+    "TN": 112,
+    "FP": 2,
+    "FN": 2,
+    "TP": 65
+   }
+  },
+  "latih_TRAINING": {
+   "A_tfidf_lr": {
+    "n": 11907,
+    "akurasi": 0.9999,
+    "presisi": 1.0,
+    "recall": 0.9998,
+    "spesifisitas": 1.0,
+    "f1": 0.9999,
+    "auc": 0.9999,
+    "TN": 5930,
+    "FP": 0,
+    "FN": 1,
+    "TP": 5976
+   },
+   "B_struktur_gb": {
+    "n": 11907,
+    "akurasi": 0.8887,
+    "presisi": 0.9118,
+    "recall": 0.8616,
+    "spesifisitas": 0.916,
+    "f1": 0.886,
+    "auc": 0.9576,
+    "TN": 5432,
+    "FP": 498,
+    "FN": 827,
+    "TP": 5150
+   },
+   "C_hibrida": {
+    "n": 11907,
+    "akurasi": 0.9993,
+    "presisi": 0.9995,
+    "recall": 0.9992,
+    "spesifisitas": 0.9995,
+    "f1": 0.9993,
+    "auc": 1.0,
+    "TN": 5927,
+    "FP": 3,
+    "FN": 5,
+    "TP": 5972
+   }
+  },
+  "validasi_INDONESIA": {
+   "A_tfidf_lr": {
+    "n": 181,
+    "akurasi": 0.9779,
+    "presisi": 0.9565,
+    "recall": 0.9851,
+    "spesifisitas": 0.9737,
+    "f1": 0.9706,
+    "auc": 0.9973,
+    "TN": 111,
+    "FP": 3,
+    "FN": 1,
+    "TP": 66
+   },
+   "B_struktur_gb": {
+    "n": 181,
+    "akurasi": 0.9779,
+    "presisi": 0.9565,
+    "recall": 0.9851,
+    "spesifisitas": 0.9737,
+    "f1": 0.9706,
+    "auc": 0.9897,
+    "TN": 111,
+    "FP": 3,
+    "FN": 1,
+    "TP": 66
+   },
+   "C_hibrida": {
+    "n": 181,
+    "akurasi": 0.9779,
+    "presisi": 0.9565,
+    "recall": 0.9851,
+    "spesifisitas": 0.9737,
+    "f1": 0.9706,
+    "auc": 0.9893,
+    "TN": 111,
+    "FP": 3,
+    "FN": 1,
+    "TP": 66
+   }
+  },
+  "uji_INDONESIA": {
+   "A_tfidf_lr": {
+    "n": 181,
+    "akurasi": 0.9779,
+    "presisi": 0.9701,
+    "recall": 0.9701,
+    "spesifisitas": 0.9825,
+    "f1": 0.9701,
+    "auc": 0.9974,
+    "TN": 112,
+    "FP": 2,
+    "FN": 2,
+    "TP": 65
+   },
+   "B_struktur_gb": {
+    "n": 181,
+    "akurasi": 0.9669,
+    "presisi": 0.942,
+    "recall": 0.9701,
+    "spesifisitas": 0.9649,
+    "f1": 0.9559,
+    "auc": 0.995,
+    "TN": 110,
+    "FP": 4,
+    "FN": 2,
+    "TP": 65
+   },
+   "C_hibrida": {
+    "n": 181,
+    "akurasi": 0.9834,
+    "presisi": 0.9706,
+    "recall": 0.9851,
+    "spesifisitas": 0.9825,
+    "f1": 0.9778,
+    "auc": 0.9921,
+    "TN": 112,
+    "FP": 2,
+    "FN": 1,
+    "TP": 66
+   }
+  },
+  "uji_sumber_lain": {
+   "A_tfidf_lr": {
+    "n": 2842,
+    "akurasi": 0.9708,
+    "presisi": 0.9809,
+    "recall": 0.9612,
+    "spesifisitas": 0.9807,
+    "f1": 0.971,
+    "auc": 0.9955,
+    "TN": 1371,
+    "FP": 27,
+    "FN": 56,
+    "TP": 1388
+   },
+   "B_struktur_gb": {
+    "n": 2842,
+    "akurasi": 0.867,
+    "presisi": 0.8919,
+    "recall": 0.84,
+    "spesifisitas": 0.8948,
+    "f1": 0.8652,
+    "auc": 0.9384,
+    "TN": 1251,
+    "FP": 147,
+    "FN": 231,
+    "TP": 1213
+   },
+   "C_hibrida": {
+    "n": 2842,
+    "akurasi": 0.9792,
+    "presisi": 0.9812,
+    "recall": 0.9778,
+    "spesifisitas": 0.9807,
+    "f1": 0.9795,
+    "auc": 0.9964,
+    "TN": 1371,
+    "FP": 27,
+    "FN": 32,
+    "TP": 1412
+   }
+  },
+  "subset_ada_tautan": {
+   "A_tfidf_lr": {
+    "n": 927,
+    "akurasi": 0.9827,
+    "presisi": 0.976,
+    "recall": 0.989,
+    "spesifisitas": 0.9768,
+    "f1": 0.9825,
+    "auc": 0.9989,
+    "TN": 463,
+    "FP": 11,
+    "FN": 5,
+    "TP": 448
+   },
+   "B_struktur_gb": {
+    "n": 927,
+    "akurasi": 0.9029,
+    "presisi": 0.9024,
+    "recall": 0.8985,
+    "spesifisitas": 0.9072,
+    "f1": 0.9004,
+    "auc": 0.9623,
+    "TN": 430,
+    "FP": 44,
+    "FN": 46,
+    "TP": 407
+   },
+   "C_hibrida": {
+    "n": 927,
+    "akurasi": 0.9838,
+    "presisi": 0.9782,
+    "recall": 0.989,
+    "spesifisitas": 0.9789,
+    "f1": 0.9835,
+    "auc": 0.9992,
+    "TN": 464,
+    "FP": 10,
+    "FN": 5,
+    "TP": 448
+   }
+  },
+  "subset_angka_panjang": {
+   "A_tfidf_lr": {
+    "n": 734,
+    "akurasi": 0.9741,
+    "presisi": 0.9746,
+    "recall": 0.9719,
+    "spesifisitas": 0.9762,
+    "f1": 0.9733,
+    "auc": 0.9976,
+    "TN": 369,
+    "FP": 9,
+    "FN": 10,
+    "TP": 346
+   },
+   "B_struktur_gb": {
+    "n": 734,
+    "akurasi": 0.8992,
+    "presisi": 0.9099,
+    "recall": 0.8792,
+    "spesifisitas": 0.918,
+    "f1": 0.8943,
+    "auc": 0.9545,
+    "TN": 347,
+    "FP": 31,
+    "FN": 43,
+    "TP": 313
+   },
+   "C_hibrida": {
+    "n": 734,
+    "akurasi": 0.9796,
+    "presisi": 0.9803,
+    "recall": 0.9775,
+    "spesifisitas": 0.9815,
+    "f1": 0.9789,
+    "auc": 0.997,
+    "TN": 371,
+    "FP": 7,
+    "FN": 8,
+    "TP": 348
+   }
+  },
+  "soal_game_cek_domain": {
+   "A_tfidf_lr": {
+    "n": 36,
+    "akurasi": 0.7222,
+    "presisi": 0.8,
+    "recall": 0.6316,
+    "spesifisitas": 0.8235,
+    "f1": 0.7059,
+    "auc": 0.8514,
+    "TN": 14,
+    "FP": 3,
+    "FN": 7,
+    "TP": 12
+   },
+   "B_struktur_gb": {
+    "n": 36,
+    "akurasi": 0.6667,
+    "presisi": 0.8889,
+    "recall": 0.4211,
+    "spesifisitas": 0.9412,
+    "f1": 0.5714,
+    "auc": 0.9195,
+    "TN": 16,
+    "FP": 1,
+    "FN": 11,
+    "TP": 8
+   },
+   "C_hibrida": {
+    "n": 36,
+    "akurasi": 0.7222,
+    "presisi": 0.8,
+    "recall": 0.6316,
+    "spesifisitas": 0.8235,
+    "f1": 0.7059,
+    "auc": 0.8204,
+    "TN": 14,
+    "FP": 3,
+    "FN": 7,
+    "TP": 12
+   }
+  },
+  "ringkasan_overfitting": {
+   "A_tfidf_lr": {
+    "f1_train": 0.9999,
+    "f1_val": 0.9706,
+    "f1_test": 0.9701
+   },
+   "B_struktur_gb": {
+    "f1_train": 0.886,
+    "f1_val": 0.9706,
+    "f1_test": 0.9559
+   },
+   "C_hibrida": {
+    "f1_train": 0.9993,
+    "f1_val": 0.9706,
+    "f1_test": 0.9778
+   }
+  }
+ }
+}

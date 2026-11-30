@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*.csv
+data/*.tsv
+data/*.jsonl
+data/*.json
+data/pemain/
+.env

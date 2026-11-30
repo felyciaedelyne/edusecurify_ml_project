@@ -1,0 +1,298 @@
+{
+ "split": {
+  "Latih (train)": {
+   "n": 11907,
+   "normal": 5930,
+   "phishing": 5977
+  },
+  "Validasi (val)": {
+   "n": 181,
+   "normal": 114,
+   "phishing": 67
+  },
+  "Uji (test) Indonesia": {
+   "n": 181,
+   "normal": 114,
+   "phishing": 67
+  },
+  "Uji (test) sumber lain": {
+   "n": 2842,
+   "normal": 1398,
+   "phishing": 1444
+  }
+ },
+ "konfigurasi": "semua_data_bobot_id",
+ "n_latih_efektif": 11907,
+ "test": {
+  "A_tfidf_lr": {
+   "n": 181,
+   "akurasi": 0.9779,
+   "presisi": 0.9701,
+   "recall": 0.9701,
+   "spesifisitas": 0.9825,
+   "f1": 0.9701,
+   "auc": 0.9974,
+   "TN": 112,
+   "FP": 2,
+   "FN": 2,
+   "TP": 65
+  },
+  "B_struktur_gb": {
+   "n": 181,
+   "akurasi": 0.9669,
+   "presisi": 0.942,
+   "recall": 0.9701,
+   "spesifisitas": 0.9649,
+   "f1": 0.9559,
+   "auc": 0.995,
+   "TN": 110,
+   "FP": 4,
+   "FN": 2,
+   "TP": 65
+  },
+  "C_hibrida": {
+   "n": 181,
+   "akurasi": 0.9834,
+   "presisi": 0.9706,
+   "recall": 0.9851,
+   "spesifisitas": 0.9825,
+   "f1": 0.9778,
+   "auc": 0.9921,
+   "TN": 112,
+   "FP": 2,
+   "FN": 1,
+   "TP": 66
+  }
+ },
+ "val": {
+  "A_tfidf_lr": {
+   "n": 181,
+   "akurasi": 0.9779,
+   "presisi": 0.9565,
+   "recall": 0.9851,
+   "spesifisitas": 0.9737,
+   "f1": 0.9706,
+   "auc": 0.9973,
+   "TN": 111,
+   "FP": 3,
+   "FN": 1,
+   "TP": 66
+  },
+  "B_struktur_gb": {
+   "n": 181,
+   "akurasi": 0.9779,
+   "presisi": 0.9565,
+   "recall": 0.9851,
+   "spesifisitas": 0.9737,
+   "f1": 0.9706,
+   "auc": 0.9897,
+   "TN": 111,
+   "FP": 3,
+   "FN": 1,
+   "TP": 66
+  },
+  "C_hibrida": {
+   "n": 181,
+   "akurasi": 0.9779,
+   "presisi": 0.9565,
+   "recall": 0.9851,
+   "spesifisitas": 0.9737,
+   "f1": 0.9706,
+   "auc": 0.9893,
+   "TN": 111,
+   "FP": 3,
+   "FN": 1,
+   "TP": 66
+  }
+ },
+ "game": {
+  "A_tfidf_lr": {
+   "n": 36,
+   "akurasi": 0.7222,
+   "presisi": 0.8,
+   "recall": 0.6316,
+   "spesifisitas": 0.8235,
+   "f1": 0.7059,
+   "auc": 0.8514,
+   "TN": 14,
+   "FP": 3,
+   "FN": 7,
+   "TP": 12
+  },
+  "B_struktur_gb": {
+   "n": 36,
+   "akurasi": 0.6667,
+   "presisi": 0.8889,
+   "recall": 0.4211,
+   "spesifisitas": 0.9412,
+   "f1": 0.5714,
+   "auc": 0.9195,
+   "TN": 16,
+   "FP": 1,
+   "FN": 11,
+   "TP": 8
+  },
+  "C_hibrida": {
+   "n": 36,
+   "akurasi": 0.7222,
+   "presisi": 0.8,
+   "recall": 0.6316,
+   "spesifisitas": 0.8235,
+   "f1": 0.7059,
+   "auc": 0.8204,
+   "TN": 14,
+   "FP": 3,
+   "FN": 7,
+   "TP": 12
+  }
+ },
+ "train": {
+  "A_tfidf_lr": {
+   "n": 11907,
+   "akurasi": 0.9999,
+   "presisi": 1.0,
+   "recall": 0.9998,
+   "spesifisitas": 1.0,
+   "f1": 0.9999,
+   "auc": 0.9999,
+   "TN": 5930,
+   "FP": 0,
+   "FN": 1,
+   "TP": 5976
+  },
+  "B_struktur_gb": {
+   "n": 11907,
+   "akurasi": 0.8887,
+   "presisi": 0.9118,
+   "recall": 0.8616,
+   "spesifisitas": 0.916,
+   "f1": 0.886,
+   "auc": 0.9576,
+   "TN": 5432,
+   "FP": 498,
+   "FN": 827,
+   "TP": 5150
+  },
+  "C_hibrida": {
+   "n": 11907,
+   "akurasi": 0.9993,
+   "presisi": 0.9995,
+   "recall": 0.9992,
+   "spesifisitas": 0.9995,
+   "f1": 0.9993,
+   "auc": 1.0,
+   "TN": 5927,
+   "FP": 3,
+   "FN": 5,
+   "TP": 5972
+  }
+ },
+ "cv_f1": {
+  "A_tfidf_lr": {
+   "rata": 0.9758,
+   "std": 0.0029,
+   "lipatan": [
+    0.977,
+    0.973,
+    0.978,
+    0.972,
+    0.98
+   ]
+  },
+  "B_struktur_gb": {
+   "rata": 0.866,
+   "std": 0.0074,
+   "lipatan": [
+    0.869,
+    0.858,
+    0.862,
+    0.879,
+    0.862
+   ]
+  },
+  "C_hibrida": {
+   "rata": 0.9786,
+   "std": 0.0016,
+   "lipatan": [
+    0.98,
+    0.981,
+    0.977,
+    0.977,
+    0.98
+   ]
+  }
+ },
+ "salah_uji": [
+  {
+   "teks": "Oh oke de. kalau selanjutnya isi deposit transfer kmn?",
+   "label": 0,
+   "p": 0.597
+  },
+  {
+   "teks": "Guntur ingin berhubungan di Facebook:http://fb.com/l.1lnzH4p0lCM7ruG Balas “stop” unruk berhenti menerima sms Facebook.",
+   "label": 1,
+   "p": 0.175
+  },
+  {
+   "teks": "TOPUP pulsa Rp50000 berhasil via transfer ATM BNI kode trx 01123190427523627. Pulsa anda saat ini Rp 54205. Terima kasih telah menggunakan INDOSAT OOREDOO",
+   "label": 0,
+   "p": 0.996
+  }
+ ],
+ "salah_game": [
+  {
+   "teks": "⚠️ Akun kamu terdeteksi melanggar kebijakan! Verifikasi dalam 1 jam atau akun dibekukan permanen: http://kicau-verifikasi-akun.xyz",
+   "label": 1,
+   "p": 0.265
+  },
+  {
+   "teks": "Seminar literasi digital gratis hari Sabtu, pukul 09.00 WIB. Info lengkap dan pendaftaran: https://kampus.ac.id/seminar",
+   "label": 0,
+   "p": 0.511
+  },
+  {
+   "teks": "Paket Anda tertahan. Bayar biaya Rp3.500 di http://cek-paket-id.top dan masukkan data kartu untuk pengiriman ulang.",
+   "label": 1,
+   "p": 0.19
+  },
+  {
+   "teks": "Tolong dong, kirimin kode OTP yang masuk ke HP kamu, aku salah masukin nomor. Buruan penting banget!!",
+   "label": 1,
+   "p": 0.142
+  },
+  {
+   "teks": "Update wajib! Unduh versi terbaru dari http://kicau-apk-download.top/kicau.apk atau akun tidak bisa dipakai.",
+   "label": 1,
+   "p": 0.216
+  },
+  {
+   "teks": "Meetup coding minggu depan, daftar lewat tautan di profil resmi kami. Gratis dan terbuka untuk pemula.",
+   "label": 0,
+   "p": 0.856
+  },
+  {
+   "teks": "Hai, ini aku Bayu. Lihat foto kamu di sini deh 😱 http://foto-kamu-bocor.top/lihat (login dulu ya)",
+   "label": 1,
+   "p": 0.004
+  },
+  {
+   "teks": "Alamat paket tidak lengkap. Perbarui data dalam 12 jam di http://cek-alamat-paket.click/ubah atau paket dikembalikan ke pengirim.",
+   "label": 1,
+   "p": 0.075
+  },
+  {
+   "teks": "Ada yang mencoba masuk ke akunmu dari Medan. Amankan sekarang: http://kicau-amankan-akun.xyz/verif",
+   "label": 1,
+   "p": 0.039
+  },
+  {
+   "teks": "Giveaway buku untuk 3 pemenang! Cukup follow akun ini, like postingan, dan tag 2 temanmu. Pemenang diumumkan Sabtu. Tanpa biaya da",
+   "label": 0,
+   "p": 0.774
+  }
+ ],
+ "kemiripan_uji_latih": {
+  "median": 0.292,
+  "persen_ge_080": 1.1
+ }
+}
