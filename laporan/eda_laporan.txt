@@ -1,128 +1,36 @@
+== 1. STRUKTUR DATA
+Baris x kolom: 15112 x 3
+          tipe  kosong   unik
+teks    object       1  15111
+label    int64       0      2
+sumber  object       0      9
 
-==============================================================================
-1. PENGUMPULAN DAN PEMAHAMAN STRUKTUR DATA
-==============================================================================
-1a. Berkas sumber mentah di data/publik/ (sebelum digabung)
-  - CEAS_08.csv: 39154 baris x 7 kolom | kolom: ['sender', 'receiver', 'date', 'subject', 'body', 'label', 'urls'] | missing: 490
-  - Enron.csv: 29767 baris x 3 kolom | kolom: ['subject', 'body', 'label'] | missing: 198
-  - Ling.csv: 2859 baris x 3 kolom | kolom: ['subject', 'body', 'label'] | missing: 62
-  - Nazario.csv: 1565 baris x 7 kolom | kolom: ['sender', 'receiver', 'date', 'subject', 'body', 'urls', 'label'] | missing: 101
-  - Nigerian_Fraud.csv: 3332 baris x 7 kolom | kolom: ['sender', 'receiver', 'date', 'subject', 'body', 'urls', 'label'] | missing: 2176
-  - Phishing_Email.csv: 18650 baris x 3 kolom | kolom: ['Unnamed: 0', 'Email Text', 'Email Type'] | missing: 16
-  - SpamAssasin.csv: 5809 baris x 7 kolom | kolom: ['sender', 'receiver', 'date', 'subject', 'body', 'label', 'urls'] | missing: 227
-  - dataset_sms_spam_v1.csv: 1143 baris x 2 kolom | kolom: ['Teks', 'label'] | missing: 0
-  - sms_spam_collection.tsv: gagal dibaca (The 'low_memory' option is not supported with the 'python' engine)
+== 2. PEMBERSIHAN
+Kosong dihapus: 1 | duplikat dihapus: 0 | baris bersih: 15111
+Outlier panjang pesan (aturan IQR): 0 pesan. Tidak dihapus karena umumnya penipuan nyata.
 
-1b. Dataset gabungan (gabungan.csv) = masukan resmi pelatihan
-  Jumlah baris x kolom : 15112 x 3
-  Nama variabel dan tipe data:
-    teks     tipe=object   terisi=  15111 kosong=    1 unik=  15111
-    label    tipe=int64    terisi=  15112 kosong=    0 unik=      2
-    sumber   tipe=object   terisi=  15112 kosong=    0 unik=      9
-  Nilai unik kolom label : [0, 1]  (1 = phishing/penipuan, 0 = normal)
-  Nilai unik kolom sumber: ['CEAS_08', 'Enron', 'Ling', 'Nazario', 'Nigerian_Fraud', 'Phishing_Email', 'SpamAssasin', 'dataset_sms_spam_v1', 'sms_spam_collection']
+== 3. STATISTIK DESKRIPTIF
+               mean  median     std  min    maks  skewness
+n_char       908.45   980.0  567.86  4.0  1500.0     -0.25
+n_kata_teks  160.38   166.0  105.80  1.0   749.0      0.06
+n_digit       19.77    12.0   31.88  0.0  1123.0      8.31
+n_url          0.79     0.0    1.80  0.0    35.0      5.89
+Kelas Normal: 7556 (50.0%)
+Kelas Phishing: 7555 (50.0%)
 
-==============================================================================
-2. PEMBERSIHAN DATA (DATA CLEANING)
-==============================================================================
-2a. Nilai kosong (teks/label)           : 1 baris -> dihapus
-    Duplikat teks persis                : 0 baris -> dihapus (disisakan satu)
-    Teks sama tetapi label bertentangan : 0 -> (sudah dibuang di ambil_data.py bila ada)
+== 4. HUBUNGAN ANTARVARIABEL
+  Ada tautan         normal  26.6% | phishing  15.6%
+  Angka >= 6 digit   normal  33.6% | phishing  30.7%
+  Nominal uang       normal  27.3% | phishing  59.3%
+  Tanda seru         normal  16.7% | phishing  30.7%
+  korelasi dengan label: kata_uang            +0.35
+  korelasi dengan label: ada_rupiah_uang      +0.32
+  korelasi dengan label: kata_urgen           +0.27
+  korelasi dengan label: rasio_kapital        +0.27
+  korelasi dengan label: n_char               +0.21
 
-2b. Inkonsistensi format penulisan
-    Spasi di awal/akhir              : 950 pesan
-    Spasi ganda di tengah            : 0 pesan
-    Mengandung karakter non-ASCII    : 1454 pesan (emoji/aksen; normalisasi membuang emoji)
-    Seluruhnya HURUF BESAR           : 145 pesan (dinormalkan: huruf kecil)
-    Terlalu pendek (< 3 karakter)    : 0 pesan
-    Penanganan: ambil_data.py sudah merapikan spasi, memotong 1500 karakter, membuang teks < 3 karakter;
-    fitur.py menormalkan huruf kecil, huruf berulang, URL, nomor, dan nominal. Tipe label = int (0/1). Tidak ada kolom tanggal.
-
-2c. Deteksi outlier (aturan IQR: di luar Q1 - 1,5 x IQR atau Q3 + 1,5 x IQR), per kelas
-    n_char               normal   : batas [-1863.1,  3517.9]  outlier    0 ( 0.0%)  maks 1500
-    n_char               phishing : batas [ -987.5,  2992.5]  outlier    0 ( 0.0%)  maks 1500
-    n_kata_teks          normal   : batas [ -297.5,   570.5]  outlier    0 ( 0.0%)  maks 563
-    n_kata_teks          phishing : batas [ -162.2,   507.8]  outlier    5 ( 0.1%)  maks 749
-    maks_panjang_angka   normal   : batas [   -9.0,    15.0]  outlier   70 ( 0.9%)  maks 467
-    maks_panjang_angka   phishing : batas [  -10.5,    17.5]  outlier   38 ( 0.5%)  maks 94
-    Keputusan: outlier TIDAK dihapus. Pesan panjang umumnya penipuan nyata (bukan kesalahan data); pengaruhnya sudah diredam oleh
-    pemotongan 1500 karakter, TF-IDF sublinear (1 + ln tf), normalisasi L2, dan model berbasis pohon yang tahan outlier.
-
-==============================================================================
-3. ANALISIS STATISTIK DESKRIPTIF
-==============================================================================
-3a. Variabel numerik (26 fitur struktur + jumlah kata), seluruh data
-    variabel                 mean   median    modus      std      min       Q1       Q3     maks     skew
-    n_kata_teks            160.38   166.00     7.00   105.81     1.00    59.00   253.00   749.00     0.06
-    n_char                 908.45   980.00  1500.00   567.86     4.00   343.00  1500.00  1500.00    -0.25
-    n_digit                 19.77    12.00     0.00    31.88     0.00     2.00    26.00  1123.00     8.31
-    n_seru                   0.70     0.00     0.00     2.35     0.00     0.00     0.00    45.00     8.46
-    maks_panjang_angka       3.56     0.00     0.00     6.64     0.00     0.00     6.00   467.00    29.93
-    n_url                    0.79     0.00     0.00     1.80     0.00     0.00     1.00    35.00     5.89
-    (statistik 27 variabel lengkap: laporan/eda_statistik.csv)
-    Variabel miring tajam (|skewness| > 1): 22 dari 27; contoh: n_tanya, url_pendek, maks_panjang_angka, url_ip, url_ada_at
-    Banyak fitur berupa hitungan dengan modus 0 (kebanyakan pesan tidak punya tautan/angka panjang) -> distribusi miring kanan.
-
-3b. Statistik per kelas (rata-rata dan median)
-    Normal    char 795.7/774 | kata 143.1/130 | digit 21.1 | angka terpanjang 3.5 | tautan 0.88   (rata-rata/median)
-    Phishing  char 1021.2/1240 | kata 177.6/206 | digit 18.5 | angka terpanjang 3.7 | tautan 0.69   (rata-rata/median)
-
-3c. Variabel kategorikal: frekuensi dan proporsi
-    kelas Normal   :    7556  (50.0%)
-    kelas Phishing :    7555  (50.0%)
-    Rasio normal : phishing = 1.00 : 1
-    sumber CEAS_08                      normal   1241 | phishing      0 | % phishing 0.0
-    sumber Enron                        normal   1253 | phishing      0 | % phishing 0.0
-    sumber Ling                         normal   1063 | phishing      0 | % phishing 0.0
-    sumber Nazario                      normal      0 | phishing   1551 | % phishing 100.0
-    sumber Nigerian_Fraud               normal      0 | phishing   2898 | % phishing 100.0
-    sumber Phishing_Email               normal    899 | phishing   2771 | % phishing 75.5
-    sumber SpamAssasin                  normal   1296 | phishing      0 | % phishing 0.0
-    sumber dataset_sms_spam_v1          normal    568 | phishing    335 | % phishing 37.1
-    sumber sms_spam_collection          normal   1236 | phishing      0 | % phishing 0.0
-
-==============================================================================
-4. ANALISIS HUBUNGAN ANTARVARIABEL
-==============================================================================
-4a. Univariat: histogram dan boxplot (eda_panjang.png, eda_boxplot.png)
-
-4b. Bivariat: ciri tautan/angka terhadap kelas (eda_ciri.png)
-    Ada tautan                   normal  26.6%   phishing  15.6%   selisih -11.0 poin
-    Ada deret angka >= 6 digit   normal  33.6%   phishing  30.7%   selisih  -2.9 poin
-    Ada nominal uang (Rp)        normal  27.3%   phishing  59.3%   selisih +32.0 poin
-    Ada kata mendesak            normal  28.6%   phishing  52.2%   selisih +23.6 poin
-    Ada tanda seru               normal  16.7%   phishing  30.7%   selisih +14.0 poin
-
-4c. Korelasi fitur dengan label (Spearman; label biner 0/1)
-    kata_uang              Spearman +0.348   Pearson +0.261
-    ada_rupiah_uang        Spearman +0.322   Pearson +0.322
-    kata_urgen             Spearman +0.267   Pearson +0.247
-    rasio_kapital          Spearman +0.266   Pearson +0.230
-    n_char                 Spearman +0.215   Pearson +0.199
-    n_seru                 Spearman +0.180   Pearson +0.118
-    n_kata                 Spearman +0.177   Pearson +0.163
-    n_tanya                Spearman -0.167   Pearson +0.003
-
-4d. Multivariat: heatmap korelasi antarfitur (eda_heatmap.png) dan pair plot (eda_pairplot.png)
-    Pasangan fitur berkorelasi tinggi (|rho| >= 0,8): kata_uang~ada_rupiah_uang (0.95), n_char~n_kata (0.93)
-
-4e. Kata teratas per kelas dan token ciri paling membedakan (eda_kata.png, eda_token.png)
-    Normal   : that(8072), this(6331), with(5144), from(4468), have(4346), http(4341), are(4219), com(4135)
-    Phishing : your(19359), this(15990), that(9495), with(8643), from(7632), will(7517), account(7393), have(7345)
-
-==============================================================================
-5. INTERPRETASI DAN PENYIAPAN LANGKAH BERIKUTNYA
-==============================================================================
-5a. Insight utama, pola, dan anomali
-   1. Kelas seimbang (normal:phishing = 1.00:1). Akurasi dan F1 sama-sama layak dilaporkan.
-   2. Panjang pesan berbeda (median phishing 1240 vs normal 774 karakter). Panjang termasuk fitur, tetapi berpotensi jadi 'jalan pintas' bila data normal dan phishing berasal dari gaya/sumber berbeda.
-   3. Nominal uang, deret angka panjang, dan tautan pendek adalah pembeda terkuat (lihat korelasi); ini mendukung keputusan menambah fitur struktur karena TF-IDF tidak memahami angka dan bentuk tautan.
-   4. 22 dari 27 variabel miring kanan (banyak nilai 0, sedikit nilai sangat besar). Model berbasis pohon tidak terpengaruh oleh skala/miring, sehingga transformasi log tidak wajib; TF-IDF sudah memakai sublinear tf.
-   5. Ada fitur yang sangat berkorelasi (kata_uang~ada_rupiah_uang, n_char~n_kata): redundan tetapi tidak merusak model pohon/regularisasi LR.
-
-5b. Langkah berikutnya
-   1. Feature engineering: pertahankan 26 fitur struktur + token ciri tautan/isi (sudah ada di fitur.py dan fitur_struktur.py).
-   2. Transformasi teks: normalisasi (huruf kecil, URL -> zurl, nomor -> znomor, nominal -> zrupiah) lalu TF-IDF 1-2 gram, sublinear tf, L2.
-   3. Pemilihan algoritma: Logistic Regression (basis kata, mudah dijelaskan) + Histogram Gradient Boosting (angka, tautan, interaksi) lewat stacking.
-   4. Penanganan data: class_weight=balanced; pembagian stratified 60/20/20 (Indonesia) agar proporsi kelas terjaga; tidak ada kebocoran (TF-IDF dilatih hanya pada data latih).
-   5. Evaluasi: laporkan presisi, recall, F1, AUC, dan confusion matrix; cek domain pada soal game; waspadai jalan pintas tautan dan tambah data bergaya media sosial.
+== 5. KESIMPULAN
+1. Kelas seimbang (normal:phishing = 1.00:1).
+2. Tautan ada di 15.6% phishing vs 26.6% normal -> risiko model belajar 'ada tautan = phishing'.
+3. Angka, nominal uang, dan tautan adalah pembeda terkuat -> alasan menambah fitur struktur di samping TF-IDF.
+Langkah berikutnya: latih_hibrida.py (TF-IDF + LR + HistGradientBoosting, split train/val/test).
