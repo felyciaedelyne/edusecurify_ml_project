@@ -59,8 +59,8 @@ PythonAnywhere gratis: 100 detik CPU/hari, 1 web app, perlu perpanjang tiap bula
 
 ---
 ## Authors
-- Felycia Edelyne Irwan
+- | Felycia Edelyne Irwan | [@felyciaedelyne](https://github.com/felyciaedelyne) |
 - Jovan William
 - Felicia Gracia Aliwinoto
 - Rosselle Amelia Christy
-| Valesca Syakilla | [@ValescaSyakilla](https://github.com/ValescaSyakilla) |
+- | Valesca Syakilla | [@ValescaSyakilla](https://github.com/ValescaSyakilla) |
