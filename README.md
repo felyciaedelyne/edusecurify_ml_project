@@ -62,5 +62,5 @@ PythonAnywhere gratis: 100 detik CPU/hari, 1 web app, perlu perpanjang tiap bula
 - | Felycia Edelyne Irwan | [@felyciaedelyne](https://github.com/felyciaedelyne) |
 - Jovan William
 - Felicia Gracia Aliwinoto | [@felicia1507](https://github.com/felicia1507) |
-- Rosselle Amelia Christy
+- Rosselle Amelia Christy | [@rossellechristy](https://github.com/rossellechristy) |
 - | Valesca Syakilla | [@ValescaSyakilla](https://github.com/ValescaSyakilla) |
